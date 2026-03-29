@@ -1,0 +1,334 @@
+/* ===== Variáveis de Cores e Estilos Netflix ===== */
+:root {
+    --netflix-red: #f01717; /* Cor vermelha principal da Netflix */
+    --dark-bg: #141414; /* Fundo escuro padrão */
+    --darker-bg: #141414; /* Fundo ainda mais escuro */
+    --text-primary: #ffffff; /* Cor principal do texto */
+    --text-secondary: #000000; /* Cor secundária do texto */
+    --card-bg: #141414; /* Fundo dos cards/perfis */
+    --border-radius: 4px; /* Raio de borda padrão */
+    --transition: all 0.3s ease; /* Transição suave para efeitos */
+}
+
+/* ===== Reset e Estilos Globais ===== */
+* {
+    margin: 0; /* Remove margens padrão */
+    padding: 0; /* Remove espaçamentos internos padrão */
+    box-sizing: border-box; /* Inclui borda e padding no cálculo do tamanho */
+}
+
+html {
+    scroll-behavior: smooth; /* Rolagem suave */
+}
+
+body {
+    background: linear-gradient(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%); /* Fundo com gradiente escuro */
+    color: var(--text-primary); /* Cor do texto */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Fonte principal */
+    line-height: 1.6; /* Altura da linha para melhor leitura */
+    min-height: 100vh; /* Altura mínima da tela */
+    overflow-x: hidden; /* Esconde rolagem horizontal */
+}
+
+/* ===== Header ===== */
+header {
+    padding: 40px 0; /* Espaçamento interno superior e inferior */
+    text-align: center; /* Centraliza o texto */
+    background: linear(180deg, rgba(20, 20, 20) 0%, rgba(0, 0, 0, 0.4) 100%); /* Gradiente no header */
+}
+
+header {
+    position: relative;
+    padding: 40px 0; /* Espaçamento interno superior e inferior */
+    text-align: center; /* Centraliza o texto */
+    background: linear(180deg, rgba(20, 20, 20) 0%, rgba(0, 0, 0, 0.4) 100%); /* Gradiente no header */
+}
+
+header h1 {
+    font-size: 3.5rem; /* Tamanho grande do título */
+    font-weight: 700; /* Negrito */
+    letter-spacing: -1px; /* Espaçamento entre letras */
+    text-transform: capitalize; /* Primeira letra maiúscula */
+    animation: slideDown 0.6s ease-out; /* Animação de entrada */
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 12px;
+    right: 16px;
+    z-index: 999;
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    background: rgba(252, 252, 252, 0.1);
+    color: #ffffff;
+    padding: 8px 14px;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: var(--transition);
+}
+
+#theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+#theme-toggle:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.light-mode {
+    --dark-bg: #ffffff;
+    --darker-bg: #ffffff;
+    --text-primary: #000000; /* Cor do texto para modo claro */
+    --card-bg: #ffffff;
+}
+
+.light-mode body,
+.light-mode main,
+.light-mode header {
+    color: var(--text-primary);
+}
+
+.light-mode body {
+    background: linear(135deg, var(--darker-bg) 0%, var(--dark-bg) 100%);
+}
+
+.light-mode header {
+    background: linear(180deg, rgba(255, 255, 255, 0.5) 0%, rgba(255, 255, 255, 0.5) 100%);
+}
+
+.light-mode .profile figure {
+    background: var(--card-bg);
+    border: 3px solid #ddd;
+    box-shadow: 0 8px 16px rgba(31, 31, 31, 0.1);
+}
+
+.light-mode .profile figcaption {
+    color: var(--text-primary);
+}
+
+.light-mode #theme-toggle {
+    color: #111;
+    background: rgba(255, 255, 255, 0.85);
+    border-color: #aaa;
+}
+
+.light-mode #theme-toggle:hover {
+    background: rgba(255, 255, 255, 1);
+}
+
+
+/* ===== Main Container ===== */
+main {
+    min-height: 100vh; /* Ocupa toda a altura da tela */
+    padding: 60px 20px; /* Espaçamento interno */
+    display: flex; /* Layout flexível */
+    flex-direction: column; /* Coluna */
+    align-items: center; /* Centraliza horizontalmente */
+    justify-content: center; /* Centraliza verticalmente */
+}
+
+/* ===== Profiles Container ===== */
+.profiles-container {
+    margin-top: 60px; /* Espaço acima dos perfis */
+    width: 100%; /* Ocupa toda largura disponível */
+    max-width: 100vw; /* Largura máxima da tela */
+    display: flex;
+    justify-content: center;
+}
+
+.profiles-container ul {
+    list-style: none; /* Remove bullets */
+    padding: 0;
+    margin: 0;
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    row-gap: 20px;
+    column-gap: 10px;
+    justify-content: center;  /* centraliza os itens */
+    max-width: 800px;         /* evita que se espalhem demais */
+    margin: 0 auto;  
+}
+
+/* ===== Profile Card ===== */
+.profile {
+    cursor: pointer; /* Mostra ponteiro ao passar o mouse */
+    perspective: 1000px; /* Perspectiva 3D para efeitos */
+    transition: var(--transition); /* Transição suave */
+}
+
+.profile:hover {
+    transform: scale(1.05); /* Aumenta levemente ao passar o mouse */
+}
+
+.profile figure {
+    position: relative; /* Para posicionar o caption */
+    margin: 0; /* Remove margem padrão */
+    overflow: hidden; /* Esconde conteúdo que ultrapassa */
+    border-radius: var(--border-radius); /* Bordas arredondadas */
+    background: var(--card-bg); /* Fundo do card */
+    border: 3px solid #ffffff; /* Borda branca */
+    box-shadow: 0 8px 16px rgba(143, 143, 143, 0.979); /* Sombra clara */
+    transition: var(--transition); /* Transição suave */
+}
+
+.profile:hover figure {
+    box-shadow: 0 12px 25px rgba(255, 255, 255, 0.3); /* Sombra maior ao passar o mouse */
+    transform: translateY(-8px); /* Sobe levemente */
+}
+
+/* ===== Profile Image ===== */
+.profile img {
+    width: 100%; /* Imagem ocupa toda a largura do card */
+    height: 96px; /* Altura da imagem do perfil */
+    object-fit: cover; /* Cobre todo o espaço mantendo proporção */
+    display: block; /* Remove espaço abaixo da imagem */
+    transition: var(--transition); /* Transição suave */
+    filter: brightness(1); /* Brilho normal */
+}
+
+.profile:hover img {
+    filter: brightness(0.7) contrast(1.2);
+    transform: scale(1.1);
+}
+
+/* ===== Profile Caption ===== */
+.profile figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.9) 100%);
+    font-size: 0.9rem;
+    font-weight: 500;
+    text-align: center; /* Centraliza o nome */
+    color: var(--text-primary);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.profile:hover figcaption {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ===== Animações ===== */
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.profile {
+    animation: fadeIn 0.6s ease-out forwards;
+}
+
+.profile:nth-child(1) {
+    animation-delay: 0.2s;
+}
+
+.profile:nth-child(2) {
+    animation-delay: 0.4s;
+}
+
+/* ===== Responsividade ===== */
+@media (max-width: 768px) {
+    header h1 {
+        font-size: 2.5rem;
+    }
+
+    .profiles-container ul {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        gap: 10px;
+        margin-top: 40px;
+    }
+
+    .profile img {
+        height: 200px;
+    }
+
+    main {
+        padding: 40px 15px;
+    }
+}
+
+@media (max-width: 600px) {
+    header h1 {
+        font-size: 1.8rem;
+        padding: 0 10px;
+    }
+
+    .profiles-container ul {
+        grid-template-columns: repeat(2, minmax(120px, 1fr));
+        gap: 16px;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+
+    .profile img {
+        height: 160px;
+    }
+
+    main {
+        padding: 30px 10px;
+    }
+}
+
+/* ===== Scrollbar Netflix Style ===== */
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--dark-bg);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--netflix-red);
+    border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #d40812;
+}
+
+/* ===== Focus e Acessibilidade ===== */
+.profile:focus-within figure {
+    outline: 3px solid var(--netflix-red);
+    outline-offset: 2px;
+}
+
+/* ===== Suporte para Modo Dark ===== */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: var(--dark-bg);
+        color: var(--text-primary);
+    }
+}
+
+/* ===== Suporte para Redução de Movimento ===== */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
